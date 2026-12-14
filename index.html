@@ -580,7 +580,7 @@ tr.best td{background:color-mix(in srgb,var(--good) 12%,transparent)}
 
   /* ---------- affiliate links ---------- */
   /* Shipped defaults: fill these in so every visitor gets your links. Empty = no affiliate tagging. */
-  var AFFILIATE = {ebay:'', amzcom:'search4parts-20', amzde:'', tpl:{aliexpress:'', alibaba:'', autodoc:'', rockauto:''}};
+  var AFFILIATE = {ebay:'5339242492', amzcom:'search4parts-20', amzde:'', tpl:{aliexpress:'', alibaba:'', autodoc:'', rockauto:''}};
   var AFF_KEY = 'halafim.aff';
   var affLocal = {};
   try{ affLocal = JSON.parse(localStorage.getItem(AFF_KEY)||'{}')||{} }catch(e){ affLocal = {} }
@@ -599,7 +599,7 @@ tr.best td{background:color-mix(in srgb,var(--good) 12%,transparent)}
     if(!url) return url;
     var c = affCfg(), out = url;
     if(EBAY_MKRID[host] && c.ebay){
-      out = url+'&mkcid=1&mkrid='+EBAY_MKRID[host]+'&siteid=0&campid='+encodeURIComponent(c.ebay)+'&customid=&toolid=10001&mkevt=1';
+      out = url+'&mkcid=1&mkrid='+EBAY_MKRID[host]+'&campid='+encodeURIComponent(c.ebay)+'&toolid=10001&mkevt=1';
     } else if(host==='amazon.com' && c.amzcom){
       out = url+'&tag='+encodeURIComponent(c.amzcom);
     } else if(host==='amazon.de' && c.amzde){
