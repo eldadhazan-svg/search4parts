@@ -7,6 +7,18 @@
 <meta name='impact-site-verification' value='2cca4cd9-a6f1-4897-9da1-f74eae236710'>
 <meta name="theme-color" content="#0A5C7A">
 <meta name="description" content="חיפוש חלפי רכב באתרים בחו״ל לפי מספר רכב, מק״ט או תיאור, והשוואת עלות בשקלים.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:site_name" content="חלפים בעולם">
+<meta property="og:title" content="חלפים בעולם: חיפוש חלפי רכב בחו״ל">
+<meta property="og:description" content="מזינים מספר רכב, מק״ט או תיאור חלק, ומקבלים קישורי חיפוש לאתרים בחו״ל והשוואת עלות בשקלים.">
+<!-- When the new domain is live, replace the address in the next two lines. -->
+<meta property="og:url" content="https://eldadhazan-svg.github.io/search4parts/">
+<meta property="og:image" content="https://eldadhazan-svg.github.io/search4parts/icon-512.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:image:alt" content="הסמל של חלפים בעולם">
+<meta name="twitter:card" content="summary">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -130,7 +142,8 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,su
 @media (max-width:620px){.src{grid-template-columns:1fr}}
 .empty{padding:28px 20px;color:var(--muted)}
 
-.tbl-wrap{overflow-x:auto}
+.tbl-wrap{overflow-x:auto;position:relative}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 table{border-collapse:collapse;width:100%;min-width:720px}
 th{font-size:.82rem;color:var(--muted);text-align:start;font-weight:600;padding:10px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
 td{padding:6px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
@@ -154,7 +167,7 @@ tr.best td{background:color-mix(in srgb,var(--good) 12%,transparent)}
 .plate-box{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;padding-bottom:16px;border-bottom:1px solid var(--line)}
 .plate{display:inline-flex;direction:ltr;border:2px solid #111;border-radius:6px;overflow:hidden;background:#F5C400;height:52px;min-width:0}
 .plate .il{background:#0B3FA8;color:#fff;font:700 .7rem/1.1 var(--f-mono);display:flex;align-items:center;justify-content:center;padding:0 8px;letter-spacing:.04em}
-.plate input{border:0;background:transparent;color:#111;font:500 1.6rem var(--f-mono);letter-spacing:.14em;width:11ch;min-height:0;padding:0 12px;text-align:center;border-radius:0}
+.plate input{border:0;background:transparent;color:#111;font:500 1.6rem var(--f-mono);letter-spacing:.08em;width:calc(12ch + 24px);min-height:0;padding:0 12px;text-align:center;border-radius:0}
 .plate input::placeholder{color:#111;opacity:.35}
 .plate:focus-within{outline:3px solid var(--accent);outline-offset:2px}
 .plate input:focus-visible{outline:0}
@@ -199,10 +212,10 @@ tr.best td{background:color-mix(in srgb,var(--good) 12%,transparent)}
     <p id="plate-status" role="status" aria-live="polite">הנתונים נמשכים ממאגר הרכבים הפתוח של משרד התחבורה (data.gov.il).</p>
     <dl class="vcard" id="vcard" hidden></dl>
     <details class="paste" id="paste">
-      <summary>הקריאה לא עובדת? הדביקו כאן את תשובת ה‑API</summary>
+      <summary>הקריאה לא עובדת? הדביקו כאן את תשובת המאגר</summary>
       <p class="hint" style="margin:8px 0">פתחו את הקישור שמופיע אחרי הלחיצה על "מלא פרטי רכב", העתיקו את כל הטקסט והדביקו כאן.</p>
-      <textarea id="paste-ta" aria-label="תשובת API" spellcheck="false"></textarea>
-      <div class="row" style="margin-top:8px"><button type="button" class="btn ghost small" id="paste-go">השתמש בנתונים</button><a id="api-link" class="hint ltr" href="#" target="_blank" rel="noopener noreferrer" hidden>פתח את ה‑API</a></div>
+      <textarea id="paste-ta" aria-label="תשובת המאגר" spellcheck="false"></textarea>
+      <div class="row" style="margin-top:8px"><button type="button" class="btn ghost small" id="paste-go">השתמש בנתונים</button><a id="api-link" class="hint" href="#" target="_blank" rel="noopener noreferrer" hidden>פתח את המאגר</a></div>
     </details>
   </div>
 
@@ -217,7 +230,7 @@ tr.best td{background:color-mix(in srgb,var(--good) 12%,transparent)}
 
     <div id="box-pn" hidden class="row">
       <div class="grow">
-        <label for="pn">מק״ט יצרן (OEM)</label>
+        <label for="pn">מק״ט יצרן</label>
         <input type="text" id="pn" class="ltr" placeholder="04465-02220" spellcheck="false" autocapitalize="characters">
       </div>
       <label class="check" for="strip"><input type="checkbox" id="strip">להסיר מקפים ורווחים</label>
@@ -226,7 +239,7 @@ tr.best td{background:color-mix(in srgb,var(--good) 12%,transparent)}
     <div id="box-desc" class="grid-4">
       <div>
         <label for="part">החלק</label>
-        <input type="text" id="part" placeholder="למשל: רפידות בלם קדמיות, או brake pads">
+        <input type="text" id="part" placeholder="למשל: רפידות בלם קדמיות">
       </div>
       <div>
         <label for="make">יצרן</label>
@@ -242,7 +255,7 @@ tr.best td{background:color-mix(in srgb,var(--good) 12%,transparent)}
       </div>
       <div>
         <label for="model">דגם</label>
-        <input type="text" id="model" class="ltr" placeholder="Corolla" spellcheck="false">
+        <input type="text" id="model" placeholder="קורולה" spellcheck="false">
       </div>
       <div>
         <label for="year">שנה</label>
@@ -320,18 +333,19 @@ tr.best td{background:color-mix(in srgb,var(--good) 12%,transparent)}
   </div>
 
   <div class="settings">
-    <div><label for="r-usd">שער דולר</label><input type="number" id="r-usd" class="ltr" step="0.01" min="0"></div>
-    <div><label for="r-eur">שער יורו</label><input type="number" id="r-eur" class="ltr" step="0.01" min="0"></div>
-    <div><label for="r-gbp">שער לירה שטרלינג</label><input type="number" id="r-gbp" class="ltr" step="0.01" min="0"></div>
+    <div><label for="r-usd">שער דולר</label><input type="number" id="r-usd" class="ltr" step="0.001" min="0"></div>
+    <div><label for="r-eur">שער יורו</label><input type="number" id="r-eur" class="ltr" step="0.001" min="0"></div>
+    <div><label for="r-gbp">שער לירה שטרלינג</label><input type="number" id="r-gbp" class="ltr" step="0.001" min="0"></div>
     <div><label for="duty">מכס (%)</label><input type="number" id="duty" class="ltr" step="0.5" min="0"></div>
     <div><label for="vat">מע״מ (%)</label><input type="number" id="vat" class="ltr" step="0.5" min="0"></div>
   </div>
-  <p class="hint">שערי ההתחלה וה‑% הם ערכי הנחה. עדכנו אותם לשער היום ולשיעורים שחלים על החלק שלכם. החישוב הוא הערכה ולא מחליף בדיקה מול חברת השילוח או רשות המסים.</p>
+  <div class="row"><button type="button" class="btn ghost small" id="rates-btn">עדכן לשער היום</button><span class="hint" id="rates-msg" role="status"></span></div>
+  <p class="hint">אפשר לשנות כל שער ידנית, והשינוי יישמר. אחוזי המכס והמע״מ הם ערכי הנחה, עדכנו אותם לשיעורים שחלים על החלק שלכם. החישוב הוא הערכה ולא מחליף בדיקה מול חברת השילוח או רשות המסים.</p>
 
   <div class="tbl-wrap">
     <table>
       <thead><tr>
-        <th>אתר</th><th>מחיר</th><th>מטבע</th><th>משלוח</th><th>מצב</th><th>עלות בשקלים</th><th><span class="sr" style="position:absolute;opacity:0">הסרה</span></th>
+        <th>אתר</th><th>מחיר</th><th>מטבע</th><th>משלוח</th><th>מצב</th><th>עלות בשקלים</th><th><span class="sr">הסרה</span></th>
       </tr></thead>
       <tbody id="offers"></tbody>
     </table>
@@ -343,7 +357,7 @@ tr.best td{background:color-mix(in srgb,var(--good) 12%,transparent)}
   </div>
 </section>
 
-<p class="hint" id="disclosure" hidden>חלק מהקישורים באתר הם קישורי שותפים. אם תקנו דרכם ייתכן שאקבל עמלה מהאתר, והמחיר שלכם לא משתנה. As an Amazon Associate I earn from qualifying purchases.</p>
+<p class="hint" id="disclosure" hidden>חלק מהקישורים באתר הם קישורי שותפים. אם תקנו דרכם ייתכן שאקבל עמלה מהאתר, והמחיר שלכם לא משתנה. כשותף של אמזון אני מרוויח מרכישות מזכות. <span lang="en" dir="ltr">As an Amazon Associate I earn from qualifying purchases.</span></p>
 
 <section class="panel panel-pad own" id="own-sec" aria-labelledby="h-own" hidden>
   <details id="own">
@@ -369,11 +383,12 @@ tr.best td{background:color-mix(in srgb,var(--good) 12%,transparent)}
   <h2 id="h-n">לפני שמזמינים</h2>
   <ul class="notes">
     <li>מק״ט יצרן נותן התאמה מדויקת. מחפשים אותו על החלק הישן, בספר הרכב או בסוכנות.</li>
-    <li>לא כל אתר שולח לישראל. בודקים בעמוד התשלום, או מזמינים למשלח (forwarder) בארה״ב או באירופה.</li>
+    <li>לא כל אתר שולח לישראל. בודקים בעמוד התשלום, או מזמינים דרך חברת שילוח בארה״ב או באירופה.</li>
     <li>בחלקי בטיחות כמו בלמים והיגוי קונים ממוכר מוכר, עם אפשרות החזרה.</li>
-    <li>אם קישור ישיר לא מציג תוצאות, הכפתור &quot;דרך גוגל&quot; מחפש בתוך אותו אתר.</li>
   </ul>
 </section>
+
+<footer class="hint"><a href="privacy.html" style="color:var(--accent)">מדיניות פרטיות</a></footer>
 
 </main>
 
@@ -446,9 +461,9 @@ tr.best td{background:color-mix(in srgb,var(--good) 12%,transparent)}
 
   /* ---------- sources ---------- */
   function enc(s){return encodeURIComponent(s)}
-  function viaGoogle(host,c){return 'https://www.google.com/search?q='+enc('site:'+host+' '+c.q)}
-  function src(name,host,region,note,direct){
-    return {name:name,host:host,region:region,note:note,direct:direct};
+  /* home + homeNote: shown when there is no direct search link for this query. */
+  function src(name,host,region,note,direct,home,homeNote){
+    return {name:name,host:host,region:region,note:note,direct:direct,home:home,homeNote:homeNote};
   }
   var SOURCES = [
     src('eBay Motors','ebay.com','global','חלקים חדשים, משומשים ומפורקים. הבחירה הרחבה ביותר.',
@@ -461,10 +476,14 @@ tr.best td{background:color-mix(in srgb,var(--good) 12%,transparent)}
       function(c){return 'https://www.amazon.com/s?k='+enc(c.q)}),
     src('Amazon גרמניה','amazon.de','eu','מבחר חלפים אירופי. שווה לבדוק אם המוכר שולח לישראל.',
       function(c){return 'https://www.amazon.de/s?k='+enc(c.q)}),
-    src('Mister-Auto','mister-auto.com','eu','קטלוג אירופי לחלפים חדשים לרכבים נפוצים.',null),
+    src('Mister-Auto','mister-auto.com','eu','קטלוג אירופי לחלפים חדשים לרכבים נפוצים.',null,
+      'https://www.mister-auto.com/','פתחו את האתר והדביקו בו את טקסט החיפוש.'),
     src('Partsouq','partsouq.com','asia','חלפי מקור לרכבים יפניים וקוריאניים. עובד בעיקר עם מק״ט.',
-      function(c){return c.mode==='pn' ? 'https://partsouq.com/en/search/all?q='+enc(c.q) : null}),
-    src('Amayama','amayama.com','asia','חלפי מקור מיפן. עובד בעיקר עם מק״ט.',null),
+      function(c){return c.mode==='pn' ? 'https://partsouq.com/en/search/all?q='+enc(c.q) : null},
+      'https://partsouq.com/','לחיפוש ישיר הזינו מק״ט בשלב 1.'),
+    src('Amayama','amayama.com','asia','חלפי מקור מיפן. עובד בעיקר עם מק״ט.',
+      function(c){return c.mode==='pn' ? 'https://www.amayama.com/en/find?q='+enc(c.q) : null},
+      'https://www.amayama.com/en','לחיפוש ישיר הזינו מק״ט בשלב 1.'),
     src('AliExpress','aliexpress.com','asia','מחירים נמוכים, איכות משתנה. מומלץ לקרוא ביקורות.',
       function(c){return 'https://www.aliexpress.com/wholesale?SearchText='+enc(c.q)}),
   ];
@@ -481,7 +500,13 @@ tr.best td{background:color-mix(in srgb,var(--good) 12%,transparent)}
     {site:'דוגמה: Autodoc',price:'31',cur:'EUR',ship:'9',cond:'חדש'}
   ];
   var settings = saved.settings || {usd:3.7,eur:4.3,gbp:4.9,duty:0,vat:18};
-  var DEFAULT_FORM = {mode:'desc',pn:'',strip:false,part:'רפידות בלם קדמיות',make:'טויוטה',model:'Corolla',year:'2018'};
+  /* Rates the user typed stay as typed. Older saves have no "manual" map: a value that differs from the old default was typed. */
+  var OLD_RATES = {usd:3.7,eur:4.3,gbp:4.9};
+  if(!settings.manual){
+    settings.manual = {};
+    Object.keys(OLD_RATES).forEach(function(c){ if(+settings[c]!==OLD_RATES[c]) settings.manual[c]=true; });
+  }
+  var DEFAULT_FORM = {mode:'desc',pn:'',strip:false,part:'רפידות בלם קדמיות',make:'טויוטה',model:'קורולה',year:'2018'};
 
   function persist(){
     try{
@@ -538,15 +563,15 @@ tr.best td{background:color-mix(in srgb,var(--good) 12%,transparent)}
     if(!baseQ){ ul.innerHTML='<li class="empty">הזינו חלק ורכב כדי לקבל קישורים לאיתור מק״ט.</li>'; return; }
     var vin = (typeof vehicle!=='undefined' && vehicle && vehicle.misgeret) ? String(vehicle.misgeret).trim() : '';
     var items = [
-      ['גוגל: מק״ט OEM של החלק','מחפש "OEM part number" לדגם ולחלק שלכם.','https://www.google.com/search?q='+enc(baseQ+' OEM part number')],
-      ['קטלוגי חלפים (EPC)','קטלוגים עם תרשימי חלקים. אם יש מספר שלדה, כדאי להשתמש בו.','https://www.google.com/search?q='+enc(baseQ+' parts catalog diagram'+(vin?' '+vin:''))],
+      ['גוגל: מק״ט היצרן של החלק','מחפש את מספר החלק המקורי לדגם ולחלק שלכם.','https://www.google.com/search?q='+enc(baseQ+' OEM part number')],
+      ['קטלוגי חלפים','קטלוגים עם תרשימי חלקים. אם יש מספר שלדה, כדאי להשתמש בו.','https://www.google.com/search?q='+enc(baseQ+' parts catalog diagram'+(vin?' '+vin:''))],
       ['7zap','קטלוג חלקים חופשי עם תרשימים ומק״טים.','https://www.google.com/search?q='+enc('site:7zap.com '+baseQ)],
-      ['Autodoc','בעמוד כל מוצר מופיעים מספרי OEM תואמים.',aff('https://www.autodoc.co.uk/search?keyword='+enc(baseQ),'autodoc.co.uk')],
-      ['eBay','מוכרים רבים כותבים את מק״ט היצרן בכותרת המודעה.',aff('https://www.ebay.com/sch/i.html?_nkw='+enc(baseQ)+'&_sacat=6028','ebay.com')]
+      ['Autodoc','בעמוד כל מוצר מופיעים מספרי יצרן תואמים.',aff('https://www.autodoc.co.uk/search?keyword='+enc(baseQ),'autodoc.co.uk'),true],
+      ['eBay','מוכרים רבים כותבים את מק״ט היצרן בכותרת המודעה.',aff('https://www.ebay.com/sch/i.html?_nkw='+enc(baseQ)+'&_sacat=6028','ebay.com'),true]
     ];
     ul.innerHTML = items.map(function(x){
       return '<li class="src"><div><div class="src-name"><strong>'+x[0]+'</strong></div><p class="src-note">'+x[1]+'</p></div>'+
-        '<div class="src-actions"><a class="btn small ghost" href="'+x[2]+'" target="_blank" rel="noopener noreferrer">פתח</a></div></li>';
+        '<div class="src-actions"><a class="btn small ghost" href="'+x[2]+'" target="_blank" rel="'+(x[3]?'sponsored ':'')+'noopener noreferrer">פתח</a></div></li>';
     }).join('');
   }
 
@@ -565,7 +590,11 @@ tr.best td{background:color-mix(in srgb,var(--good) 12%,transparent)}
     return {ebay: affLocal.ebay || AFFILIATE.ebay || '', amzcom: affLocal.amzcom || AFFILIATE.amzcom || '', amzde: affLocal.amzde || AFFILIATE.amzde || '', tpl:t};
   }
   var EBAY_MKRID = {'ebay.com':'711-53200-19255-0','ebay.co.uk':'710-53481-19255-0','ebay.de':'707-53477-19255-0'};
-  var affUsed = false;
+  /* Show the disclosure whenever any affiliate ID is set, whatever the current filter. */
+  function hasAff(){
+    var c = affCfg();
+    return !!(c.ebay || c.amzcom || c.amzde || Object.keys(c.tpl).some(function(k){ return c.tpl[k]; }));
+  }
   function aff(url, host){
     if(!url) return url;
     var c = affCfg(), out = url;
@@ -580,7 +609,6 @@ tr.best td{background:color-mix(in srgb,var(--good) 12%,transparent)}
       var tpl = c.tpl[key];
       if(tpl && tpl.indexOf('{url}')!==-1) out = tpl.replace('{url}', encodeURIComponent(url));
     }
-    if(out!==url) affUsed = true;
     return out;
   }
   var AFF_FIELDS = {'a-ebay':['ebay'],'a-amzcom':['amzcom'],'a-amzde':['amzde'],
@@ -642,14 +670,15 @@ tr.best td{background:color-mix(in srgb,var(--good) 12%,transparent)}
   /* ---------- results ---------- */
   function render(){
     var c = build(); renderStep1();
+    $('disclosure').hidden = !hasAff();
     $('tr-row').hidden = !(c.left && c.left.length);
     var tag=$('tag'), warn=$('warn'), list=$('sources');
     if(!c.q){
       tag.hidden=true;
       if(c.left && c.left.length){
         warn.hidden=false;
-        warn.textContent='לא ניתן לתרגם: '+c.left.join(', ')+'. האתרים בחו״ל לא מבינים עברית, ולכן לא שלחתי חיפוש. כתבו את שם החלק באנגלית (למשל brake pads) או נסו מילה אחרת.';
-        list.innerHTML='<li class="empty">כתבו את החלק באנגלית כדי לקבל קישורים.</li>';
+        warn.textContent='לא ניתן לתרגם: '+c.left.join(', ')+'. האתרים בחו״ל לא מבינים עברית, ולכן לא שלחתי חיפוש. נסו מילה אחרת, או לחצו על "תרגם לאנגלית".';
+        list.innerHTML='<li class="empty">לחצו על "תרגם לאנגלית" או נסו שם אחר לחלק כדי לקבל קישורים.</li>';
       } else {
         warn.hidden=true;
         list.innerHTML='<li class="empty">הזינו מק״ט או תיאור חלק כדי לקבל קישורי חיפוש.</li>';
@@ -659,29 +688,25 @@ tr.best td{background:color-mix(in srgb,var(--good) 12%,transparent)}
     tag.hidden=false; $('qtext').textContent=c.q;
     if(c.left.length){
       warn.hidden=false;
-      warn.textContent='הוסרו מהחיפוש כי לא תורגמו: '+c.left.join(', ')+'. האתרים בחו״ל לא מבינים עברית. כתבו את המילים האלה באנגלית.';
+      warn.textContent='הוסרו מהחיפוש כי לא תורגמו: '+c.left.join(', ')+'. האתרים בחו״ל לא מבינים עברית. לחצו על "תרגם לאנגלית" כדי להוסיף אותן.';
     } else { warn.hidden=true; }
 
-    affUsed = false;
     var html='';
     SOURCES.forEach(function(s){
       if(region!=='all' && s.region!==region) return;
       var ctx={q:c.q,mode:c.mode};
       var direct = s.direct ? aff(s.direct(ctx), s.host) : null;
-      var g = viaGoogle(s.host,ctx);
       html+='<li class="src"><div><div class="src-name"><strong>'+s.name+'</strong>'+
         '<span class="host">'+s.host+'</span><span class="pill">'+REGION_LABEL[s.region]+'</span></div>'+
-        '<p class="src-note">'+s.note+'</p></div><div class="src-actions">';
+        '<p class="src-note">'+s.note+(direct ? '' : ' '+s.homeNote)+'</p></div><div class="src-actions">';
       if(direct){
-        html+='<a class="btn small" href="'+direct+'" target="_blank" rel="sponsored noopener noreferrer">חיפוש באתר</a>'+
-              '<a class="btn small ghost" href="'+g+'" target="_blank" rel="noopener noreferrer">דרך גוגל</a>';
+        html+='<a class="btn small" href="'+direct+'" target="_blank" rel="sponsored noopener noreferrer">חיפוש באתר</a>';
       } else {
-        html+='<a class="btn small" href="'+g+'" target="_blank" rel="noopener noreferrer">חיפוש דרך גוגל</a>';
+        html+='<a class="btn small ghost" href="'+s.home+'" target="_blank" rel="noopener noreferrer">פתח את האתר</a>';
       }
       html+='</div></li>';
     });
     list.innerHTML = html || '<li class="empty">אין אתרים באזור הזה.</li>';
-    $('disclosure').hidden = !affUsed;
   }
 
   function recentLabel(f){
@@ -792,9 +817,47 @@ tr.best td{background:color-mix(in srgb,var(--good) 12%,transparent)}
     var el=$(SET_IDS[key]);
     el.value = settings[key];
     el.addEventListener('input',function(){
-      settings[key]=el.value; totals(); persist();
+      settings[key]=el.value;
+      if(OLD_RATES[key]){ settings.manual[key]=true; ratesMsg(); }
+      totals(); persist();
     });
   });
+
+  /* ---------- live exchange rates (Frankfurter, European Central Bank data) ---------- */
+  var RATES_URL = 'https://api.frankfurter.dev/v1/latest?base=ILS&symbols=USD,EUR,GBP';
+  function ratesMsg(failed){
+    var m=[], d=settings.ratesDate;
+    var names={usd:'דולר',eur:'יורו',gbp:'לירה שטרלינג'};
+    if(failed) m.push('לא הצלחתי לעדכן את השערים.');
+    if(d) m.push('שערים מתאריך '+d.split('-').reverse().join('.')+' לפי הבנק המרכזי האירופי.');
+    else m.push('מוצגים שערי הנחה, לא שערי היום.');
+    var man=Object.keys(names).filter(function(c){ return settings.manual[c]; }).map(function(c){ return names[c]; });
+    if(man.length) m.push('הוזן ידנית: '+man.join(', ')+'.');
+    $('rates-msg').textContent=m.join(' ');
+  }
+  function updateRates(all){
+    var btn=$('rates-btn');
+    btn.disabled=true; $('rates-msg').textContent='מעדכן שערים…';
+    fetch(RATES_URL).then(function(r){
+      if(!r.ok) throw new Error('http '+r.status);
+      return r.json();
+    }).then(function(j){
+      var got={};
+      Object.keys(OLD_RATES).forEach(function(c){
+        var v=1/Number(j.rates[c.toUpperCase()]);
+        if(!(v>0 && isFinite(v))) throw new Error('bad rate');
+        got[c]=v.toFixed(3);
+      });
+      if(all) settings.manual={};
+      Object.keys(got).forEach(function(c){
+        if(settings.manual[c]) return;
+        settings[c]=got[c]; $(SET_IDS[c]).value=got[c];
+      });
+      settings.ratesDate=j.date;
+      ratesMsg(); totals(); persist();
+    }).catch(function(){ ratesMsg(true); }).then(function(){ btn.disabled=false; });
+  }
+  $('rates-btn').addEventListener('click',function(){ updateRates(true); });
 
   /* ---------- wiring ---------- */
   $('f').addEventListener('submit',function(e){
@@ -854,7 +917,7 @@ tr.best td{background:color-mix(in srgb,var(--good) 12%,transparent)}
     var rows = [
       ['יצרן', r.tozeret_nm],['דגם', r.kinuy_mishari || r.degem_nm],['שנת ייצור', r.shnat_yitzur],
       ['רמת גימור', r.ramat_gimur],['קוד מנוע', r.degem_manoa, 'm', true],['סוג דלק', r.sug_delek_nm],
-      ['מספר שלדה (VIN)', r.misgeret, 'm', true],['צבע', r.tzeva_rechev],
+      ['מספר שלדה', r.misgeret, 'm', true],['צבע', r.tzeva_rechev],
       ['צמיג קדמי', r.zmig_kidmi, 'm'],['צמיג אחורי', r.zmig_ahori, 'm'],
       ['טסט אחרון', dt(r.mivchan_acharon_dt)],['תוקף רישיון', dt(r.tokef_dt)]
     ];
@@ -896,7 +959,7 @@ tr.best td{background:color-mix(in srgb,var(--good) 12%,transparent)}
     var num = $('plate').value.replace(/\D/g,'');
     if(num.length<5 || num.length>8){ status('הזינו מספר רכב של 5 עד 8 ספרות.','err'); return; }
     var url = apiUrl(num);
-    var link=$('api-link'); link.href=url; link.hidden=false; link.textContent='פתח את ה‑API למספר '+num;
+    var link=$('api-link'); link.href=url; link.hidden=false; link.textContent='פתח את המאגר למספר '+num;
     status('מחפש…');
     fetch(url).then(function(r){
       if(!r.ok) throw new Error('HTTP '+r.status);
@@ -907,7 +970,7 @@ tr.best td{background:color-mix(in srgb,var(--good) 12%,transparent)}
       applyRecord(rec);
     }).catch(function(){
       $('paste').open=true;
-      status('לא הצלחתי להתחבר ל‑API מהדפדפן. פתחו את הקישור למטה, העתיקו את התשובה והדביקו אותה בתיבה.','err');
+      status('לא הצלחתי להתחבר למאגר הרכבים מהדפדפן. פתחו את הקישור למטה, העתיקו את התשובה והדביקו אותה בתיבה.','err');
     });
   }
   $('plate-go').addEventListener('click',lookup);
@@ -918,7 +981,7 @@ tr.best td{background:color-mix(in srgb,var(--good) 12%,transparent)}
       var rec = pickRecord(JSON.parse($('paste-ta').value));
       if(!rec) throw new Error('empty');
       applyRecord(rec);
-    }catch(e){ status('הטקסט שהודבק אינו תשובת API תקינה או שלא נמצא בו רכב.','err'); }
+    }catch(e){ status('הטקסט שהודבק אינו תשובה תקינה של המאגר או שלא נמצא בו רכב.','err'); }
   });
 
   $('found-pn').addEventListener('input',function(){ render(); });
@@ -928,6 +991,7 @@ tr.best td{background:color-mix(in srgb,var(--good) 12%,transparent)}
   renderRecent();
   renderOffers();
   render();
+  updateRates(false);
 })();
 </script>
 <script>
