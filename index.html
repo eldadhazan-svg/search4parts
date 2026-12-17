@@ -419,7 +419,7 @@ tr.best td{background:color-mix(in srgb,var(--good) 12%,transparent)}
     'ציר הנעה':'CV axle','כונן':'CV axle','משולש':'control arm','מזרק':'fuel injector','מזרקים':'fuel injectors',
     'טורבו':'turbocharger','אטם ראש':'head gasket','אטם':'gasket','כרית מנוע':'engine mount','בסיס מנוע':'engine mount',
     'קטליזטור':'catalytic converter','משתיק קול':'muffler','אגזוז':'exhaust','צילינדר מצמד':'clutch slave cylinder',
-    'שמן מנוע':'engine oil','קדמיות':'front','קדמי':'front','קדמית':'front','אחוריות':'rear','אחורי':'rear','אחורית':'rear','קדמיים':'front','קדמים':'front','אחוריים':'rear','אחורים':'rear','קידמי':'front','קידמית':'front','קידמיות':'front','קידמיים':'front','ימניים':'right','ימניות':'right','שמאליים':'left','שמאליות':'left',
+    'שמן מנוע':'engine oil','פנסים קדמיים':'headlights','פנסים אחוריים':'tail lights','פנסים':'lights','פנס':'light','פנס אחורי שמאלי':'tail light left','טרמוסטט':'thermostat','רצועת טיימינג':'timing belt','טיימינג':'timing','רצועת אביזרים':'serpentine belt','מראת צד':'side mirror','מראת':'mirror','גומיות מגבים':'wiper blades','גומיות':'wiper blades','גומיית מגב':'wiper blade','גלגל רזרבי':'spare wheel','רזרבי':'spare','חיישן חנייה':'parking sensor','חיישן חניה':'parking sensor','חיישני חנייה':'parking sensors','חיישני חניה':'parking sensors','מנוף חלון':'window regulator','מגן בוץ':'mud flaps','מגיני בוץ':'mud flaps','שטיחים':'floor mats','שטיחונים':'floor mats','שטיח':'floor mat','סמל':'emblem','צלחת בלם':'brake disc','צלחת':'brake disc','נורה':'bulb','נורת':'bulb','נורת פנס':'headlight bulb','לוחית רישוי':'license plate','מנורת לוחית רישוי':'license plate light','תאורת לוחית רישוי':'license plate light','מגן מנוע':'engine splash shield','אנטנה':'antenna','ידית הילוכים':'gear knob','שלט':'key fob','שלט רכב':'key fob','מפתח':'key','קדמיות':'front','קדמי':'front','קדמית':'front','אחוריות':'rear','אחורי':'rear','אחורית':'rear','קדמיים':'front','קדמים':'front','אחוריים':'rear','אחורים':'rear','קידמי':'front','קידמית':'front','קידמיות':'front','קידמיים':'front','ימניים':'right','ימניות':'right','שמאליים':'left','שמאליות':'left',
     'ימין':'right','שמאל':'left','ימני':'right','ימנית':'right','שמאלי':'left','שמאלית':'left','אחרוי':'rear','אחרוית':'rear','צד נהג':'left','צד נוסע':'right'
   };
   var MAKES = {
@@ -427,7 +427,7 @@ tr.best td{background:color-mix(in srgb,var(--good) 12%,transparent)}
     'סוזוקי':'Suzuki','ניסאן':'Nissan','מיצובישי':'Mitsubishi','סובארו':'Subaru','פורד':'Ford','שברולט':'Chevrolet',
     "פיג'ו":'Peugeot','סיטרואן':'Citroen','רנו':'Renault',"דאצ'יה":'Dacia','ב.מ.וו':'BMW','במוו':'BMW','מרצדס':'Mercedes-Benz',
     'אאודי':'Audi','וולוו':'Volvo','טסלה':'Tesla','סיאט':'Seat','אופל':'Opel','פיאט':'Fiat',"ג'יפ":'Jeep','לנד רובר':'Land Rover',
-    'פורשה':'Porsche','מיני':'Mini'
+    'פורשה':'Porsche','מיני':'Mini',"וולבו":"Volvo","אודי":"Audi","לקסוס":"Lexus","בי ווי די":"BYD","ביואיידי":"BYD","ג'אקו":"Jaecoo","איווייס":"Aiways","ליפמוטור":"Leapmotor","וויה":"Voyah","סרס":"Seres","פולסטאר":"Polestar","מזארטי":"Maserati","מזראטי":"Maserati","קאדילאק":"Cadillac","רובר":"Rover","מאן":"MAN","צ'רי":"Chery","ג'ילי":"Geely","אם ג'י":"MG","גרייט וול":"Great Wall","האבל":"Haval","דונגפנג":"Dongfeng","אקספנג":"Xpeng","זיקר":"Zeekr","לינק אנד קו":"Lynk & Co","קופרה":"Cupra","די אס":"DS","אלפא רומיאו":"Alfa Romeo","לנצ'יה":"Lancia","איסוזו":"Isuzu","ג'נסיס":"Genesis","אינפיניטי":"Infiniti","סאנגיונג":"SsangYong","קיי ג'י אם":"KGM","סמארט":"Smart","יגואר":"Jaguar","ביואיק":"Buick","קרייזלר":"Chrysler","דודג'":"Dodge","ראם":"RAM","לינקולן":"Lincoln","ג'אק":"JAC","ג'י איי סי":"GAC","אורה":"ORA","דייהטסו":"Daihatsu"
   };
   var ALL = {}; var k;
   for(k in PARTS) ALL[k]=PARTS[k];
@@ -903,14 +903,21 @@ tr.best td{background:color-mix(in srgb,var(--good) 12%,transparent)}
   function status(msg,cls){ var el=$('plate-status'); el.textContent=msg; el.className=cls||''; }
   function plain(s){ return String(s||'').replace(/[.'"׳״\-]/g,' ').replace(/\s+/g,' ').trim(); }
   var MAKE_ALIAS = {'בי אם וו':'ב.מ.וו','ב מ וו':'ב.מ.וו','במוו':'ב.מ.וו'};
+  /* Whole-word match: "רנו טורקיה" must not match "קיה" inside "טורקיה". The registry
+     puts the maker first, so the earliest match wins, then the longest. */
   function makeFrom(name){
-    var n = plain(name), best='';
-    Object.keys(MAKE_ALIAS).forEach(function(a){ if(n.indexOf(a)!==-1) best=MAKE_ALIAS[a]; });
+    var n = ' '+plain(name)+' ', best='', bestPos=Infinity;
+    function test(key, val){
+      var k = plain(key); if(!k) return;
+      var pos = n.indexOf(' '+k+' ');
+      if(pos===-1) return;
+      if(pos<bestPos || (pos===bestPos && plain(val).length>plain(best).length)){ best=val; bestPos=pos; }
+    }
+    Object.keys(MAKE_ALIAS).forEach(function(a){ test(a, MAKE_ALIAS[a]); });
+    Object.keys(MAKES).forEach(function(m){ test(m, m); });
     if(best) return best;
-    Object.keys(MAKES).forEach(function(m){
-      if(n.indexOf(plain(m))!==-1 && plain(m).length>best.length) best=m;
-    });
-    return best || String(name||'').trim();
+    var COUNTRY=/\s(סין|יפן|גרמניה|גרמנ|ארהב|ארה ב|אנגליה|בריטניה|צרפת|ספרד|איטליה|בלגיה|שבדיה|הונגריה|סלובקיה|צ ?כיה|פולין|טורקיה|מקסיקו|הודו|תאילנד|קוריאה|ד ?קורי|רומניה|פורטוגל|אוסטריה|הולנד|קנדה|ברזיל|דרא ?פ|מרוקו|סלובניה|רוסיה|טייוואן|מלזיה|אינדונזיה|ארגנטינה|פינלנד)(?=\s|$)/g;
+    return (' '+plain(name)+' ').replace(COUNTRY,' ').replace(/\s+/g,' ').trim() || String(name||'').trim();
   }
   function dt(s){ return s ? String(s).slice(0,10) : ''; }
   function showVehicle(r){
