@@ -43,6 +43,7 @@
   --good:#1F7A4D;
   --warn:#8A5200;
   --field:#F7F9FA;
+  --edge:#71818C;
   --f-display:"Secular One","Assistant",system-ui,sans-serif;
   --f-body:"Assistant",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
@@ -51,20 +52,20 @@
   :root:not([data-theme="light"]){
     --bg:#0E1519;--surface:#16212A;--ink:#E6EDF1;--muted:#98A8B3;--line:#2B3A45;
     --accent:#4FB8DB;--accent-ink:#06222C;--tag:#F3C316;--tag-ink:#1E1900;
-    --good:#5CC48F;--warn:#E0A23B;--field:#0F1A21;color-scheme:dark;
+    --good:#5CC48F;--warn:#E0A23B;--field:#0F1A21;--edge:#71848F;color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
   --bg:#0E1519;--surface:#16212A;--ink:#E6EDF1;--muted:#98A8B3;--line:#2B3A45;
   --accent:#4FB8DB;--accent-ink:#06222C;--tag:#F3C316;--tag-ink:#1E1900;
-  --good:#5CC48F;--warn:#E0A23B;--field:#0F1A21;color-scheme:dark;
+  --good:#5CC48F;--warn:#E0A23B;--field:#0F1A21;--edge:#71848F;color-scheme:dark;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 :root{color-scheme:light}
 body{
   background:var(--bg);color:var(--ink);
-  font-family:var(--f-body);font-size:16px;line-height:1.55;
+  font-family:var(--f-body);font-size:100%;line-height:1.55;
   padding-block:28px 64px;
   padding-left:max(16px,env(safe-area-inset-left,0px));
   padding-right:max(16px,env(safe-area-inset-right,0px));
@@ -81,15 +82,15 @@ p{margin:0}
 label,.lbl{font-size:.88rem;font-weight:600;color:var(--muted);display:block;margin-bottom:6px}
 input[type=text],input[type=number],select{
   width:100%;min-width:0;font:inherit;color:var(--ink);background:var(--field);
-  border:1px solid var(--line);border-radius:4px;padding:10px 12px;min-height:44px;
+  border:1px solid var(--edge);border-radius:4px;padding:10px 12px;min-height:44px;
 }
-input::placeholder{color:var(--muted);opacity:.8}
-input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+input::placeholder{color:var(--muted);opacity:1}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .ltr{direction:ltr;text-align:left;font-family:var(--f-mono)}
 .grid-4{display:grid;grid-template-columns:2fr 1.4fr 1.4fr .8fr;gap:12px}
 .grid-4>div{min-width:0}
 @media (max-width:720px){.grid-4{grid-template-columns:1fr 1fr}.grid-4>div:first-child{grid-column:1/-1}}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--field)}
+.seg{display:inline-flex;flex-wrap:wrap;position:relative;border:1px solid var(--edge);border-radius:4px;overflow:hidden;background:var(--field)}
 .seg input{position:absolute;opacity:0;pointer-events:none}
 .seg label{margin:0;padding:10px 16px;cursor:pointer;color:var(--ink);font-size:.95rem;border-inline-start:1px solid var(--line)}
 .seg label:first-of-type{border-inline-start:0}
@@ -122,7 +123,7 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,su
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{
   font:inherit;font-size:.92rem;cursor:pointer;color:var(--ink);background:transparent;
-  border:1px solid var(--line);border-radius:999px;padding:6px 14px;min-height:36px;
+  border:1px solid var(--edge);border-radius:999px;padding:6px 14px;min-height:36px;
 }
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .recent{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -130,6 +131,7 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,su
 .recent .chip .m{font-family:var(--f-mono);direction:ltr;unicode-bidi:isolate}
 
 .sources{list-style:none;margin:0;padding:0}
+.src-actions a{position:relative}
 .src{display:grid;grid-template-columns:1fr auto;gap:10px 16px;align-items:center;padding:16px 20px;border-top:1px solid var(--line)}
 .src:first-child{border-top:0}
 .src-name{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
@@ -165,10 +167,11 @@ tr.best td{background:color-mix(in srgb,var(--good) 12%,transparent)}
 
 /* plate lookup */
 .plate-box{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;padding-bottom:16px;border-bottom:1px solid var(--line)}
-.plate{display:inline-flex;direction:ltr;border:2px solid #111;border-radius:6px;overflow:hidden;background:#F5C400;height:52px;min-width:0}
+.plate-box>div{min-width:0;max-width:100%}
+.plate{max-width:100%;display:inline-flex;direction:ltr;border:2px solid #111;border-radius:6px;overflow:hidden;background:#F5C400;height:52px;min-width:0}
 .plate .il{background:#0B3FA8;color:#fff;font:700 .7rem/1.1 var(--f-mono);display:flex;align-items:center;justify-content:center;padding:0 8px;letter-spacing:.04em}
-.plate input{border:0;background:transparent;color:#111;font:500 1.6rem var(--f-mono);letter-spacing:.08em;width:calc(12ch + 24px);min-height:0;padding:0 12px;text-align:center;border-radius:0}
-.plate input::placeholder{color:#111;opacity:.35}
+.plate input{min-width:0;border:0;background:transparent;color:#111;font:500 1.6rem var(--f-mono);letter-spacing:.08em;width:calc(12ch + 24px);min-height:0;padding:0 12px;text-align:center;border-radius:0}
+.plate input::placeholder{color:#5A4800;opacity:1}
 .plate:focus-within{outline:3px solid var(--accent);outline-offset:2px}
 .plate input:focus-visible{outline:0}
 #plate-status{font-size:.92rem;min-height:1.4em;color:var(--muted)}
@@ -180,23 +183,37 @@ tr.best td{background:color-mix(in srgb,var(--good) 12%,transparent)}
 .vcard dd{margin:2px 0 0;font-weight:600;overflow-wrap:anywhere}
 .vcard dd.m{font-family:var(--f-mono);direction:ltr;text-align:right;font-weight:500}
 .vcard button{font:inherit;font-size:.78rem;margin-inline-start:6px;border:1px solid var(--line);background:transparent;color:var(--accent);border-radius:4px;cursor:pointer;padding:0 6px}
-.paste textarea{width:100%;min-height:90px;font:.85rem var(--f-mono);direction:ltr;background:var(--field);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:8px}
+.paste textarea{width:100%;min-height:90px;font:.85rem var(--f-mono);direction:ltr;background:var(--field);color:var(--ink);border:1px solid var(--edge);border-radius:4px;padding:8px}
 .paste summary{cursor:pointer;color:var(--accent);font-size:.9rem}
 .own summary{cursor:pointer;font-weight:600}
 .own .settings{margin-top:12px}
 .own .tpl{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:12px}
 .own .tpl>div{min-width:0}
 #disclosure{font-size:.88rem}
+.skip{position:absolute;inset-inline-start:16px;top:-80px;z-index:10;background:var(--accent);color:var(--accent-ink);padding:10px 18px;border-radius:4px;font-weight:700}
+.skip:focus{top:12px}
+main{display:flex;flex-direction:column;gap:28px}
+main:focus{outline:0}
+.foot{display:flex;flex-wrap:wrap;gap:4px 24px}
+.foot a,.top-a11y{color:var(--accent);display:inline-block;padding-block:8px}
+/* Windows high contrast drops backgrounds, so mark selected options another way. */
+@media (forced-colors:active){
+  .seg input:checked+label,.chip[aria-pressed=true]{forced-color-adjust:none;background:Highlight;color:HighlightText}
+}
 </style>
 </head>
 <body>
 
-<main class="wrap" dir="rtl" lang="he">
+<a class="skip" href="#main">דילוג לתוכן הראשי</a>
+<div class="wrap">
 
 <header>
   <h1>חלפים בעולם</h1>
   <p class="lede">מזינים מק״ט או תיאור חלק ודגם רכב. מקבלים קישורי חיפוש מוכנים לאתרי חלפים בחו״ל, ומחשבים כמה ההצעה עולה בשקלים עד הבית.</p>
+  <a class="top-a11y" href="accessibility.html">הצהרת נגישות</a>
 </header>
+
+<main id="main" tabindex="-1">
 
 <section class="panel panel-pad stack" aria-labelledby="h-search">
   <h2 id="h-search">מה מחפשים?</h2>
@@ -204,7 +221,7 @@ tr.best td{background:color-mix(in srgb,var(--good) 12%,transparent)}
     <div class="plate-box">
       <div>
         <label for="plate">מספר רכב</label>
-        <div class="plate"><span class="il">IL</span><input type="text" id="plate" inputmode="numeric" maxlength="10" placeholder="12-345-67" autocomplete="off" aria-describedby="plate-status"></div>
+        <div class="plate"><span class="il" aria-hidden="true">IL</span><input type="text" id="plate" inputmode="numeric" maxlength="10" placeholder="12-345-67" autocomplete="off" aria-describedby="plate-status"></div>
       </div>
       <button type="button" class="btn" id="plate-go">מלא פרטי רכב</button>
       <label class="check" for="inc-eng"><input type="checkbox" id="inc-eng">הוסף קוד מנוע לחיפוש</label>
@@ -280,7 +297,7 @@ tr.best td{background:color-mix(in srgb,var(--good) 12%,transparent)}
     <h2 id="h-pn">שלב 1: למצוא את המק״ט</h2>
     <p class="hint" style="margin-top:6px">מק״ט יצרן מדויק מונע טעויות התאמה בין דגמים ושנים. השתמשו בקישורים כדי למצוא אותו, והדביקו אותו כאן. המק״ט מופיע לרוב גם על החלק הישן.</p>
   </div>
-  <ul class="sources" id="pn-links" style="border:1px solid var(--line);border-radius:6px"></ul>
+  <ul class="sources" role="list" id="pn-links" style="border:1px solid var(--line);border-radius:6px"></ul>
   <div class="row">
     <div class="grow">
       <label for="found-pn">המק״ט שמצאתי</label>
@@ -314,6 +331,7 @@ tr.best td{background:color-mix(in srgb,var(--good) 12%,transparent)}
     <span class="tag-v" id="qtext"></span>
     <button type="button" id="copy">העתק</button>
   </div>
+  <p class="sr" id="live" role="status"></p>
   <p class="warn" id="warn" hidden></p>
   <div class="row" id="tr-row" hidden style="margin-top:8px">
     <button type="button" class="btn small" id="tr-btn">תרגם לאנגלית</button>
@@ -322,7 +340,7 @@ tr.best td{background:color-mix(in srgb,var(--good) 12%,transparent)}
   <p class="hint" id="tr-msg" role="status" style="margin-top:8px"></p>
 
   <div class="panel" style="margin-top:14px">
-    <ul class="sources" id="sources"></ul>
+    <ul class="sources" role="list" id="sources" aria-labelledby="h-res"></ul>
   </div>
 </section>
 
@@ -343,9 +361,9 @@ tr.best td{background:color-mix(in srgb,var(--good) 12%,transparent)}
   <p class="hint">אפשר לשנות כל שער ידנית, והשינוי יישמר. אחוזי המכס והמע״מ הם ערכי הנחה, עדכנו אותם לשיעורים שחלים על החלק שלכם. החישוב הוא הערכה ולא מחליף בדיקה מול חברת השילוח או רשות המסים.</p>
 
   <div class="tbl-wrap">
-    <table>
+    <table aria-labelledby="h-cmp">
       <thead><tr>
-        <th>אתר</th><th>מחיר</th><th>מטבע</th><th>משלוח</th><th>מצב</th><th>עלות בשקלים</th><th><span class="sr">הסרה</span></th>
+        <th scope="col">אתר</th><th scope="col">מחיר</th><th scope="col">מטבע</th><th scope="col">משלוח</th><th scope="col">מצב</th><th scope="col">עלות בשקלים</th><th scope="col"><span class="sr">הסרה</span></th>
       </tr></thead>
       <tbody id="offers"></tbody>
     </table>
@@ -388,9 +406,11 @@ tr.best td{background:color-mix(in srgb,var(--good) 12%,transparent)}
   </ul>
 </section>
 
-<footer class="hint"><a href="privacy.html" style="color:var(--accent)">מדיניות פרטיות</a></footer>
-
 </main>
+
+<footer class="hint foot"><a href="accessibility.html">הצהרת נגישות</a><a href="privacy.html">מדיניות פרטיות</a></footer>
+
+</div>
 
 <script>
 (function(){
@@ -571,7 +591,7 @@ tr.best td{background:color-mix(in srgb,var(--good) 12%,transparent)}
     ];
     ul.innerHTML = items.map(function(x){
       return '<li class="src"><div><div class="src-name"><strong>'+x[0]+'</strong></div><p class="src-note">'+x[1]+'</p></div>'+
-        '<div class="src-actions"><a class="btn small ghost" href="'+x[2]+'" target="_blank" rel="'+(x[3]?'sponsored ':'')+'noopener noreferrer">פתח</a></div></li>';
+        '<div class="src-actions"><a class="btn small ghost" href="'+x[2]+'" target="_blank" rel="'+(x[3]?'sponsored ':'')+'noopener noreferrer">פתח<span class="sr"> את '+x[0]+' (נפתח בלשונית חדשה)</span></a></div></li>';
     }).join('');
   }
 
@@ -667,6 +687,18 @@ tr.best td{background:color-mix(in srgb,var(--good) 12%,transparent)}
     });
   });
 
+  /* Read out by screen readers. Cleared first so the same text is announced again. */
+  var sayT;
+  function say(msg){
+    clearTimeout(sayT); $('live').textContent='';
+    sayT=setTimeout(function(){ $('live').textContent=msg; },150);
+  }
+  function sayResults(){
+    var n=$('sources').querySelectorAll('.src').length;
+    if(n) say((n===1?'אתר אחד מוכן':n+' אתרים מוכנים')+' לחיפוש בשלב 2.'+($('warn').hidden?'':' '+$('warn').textContent));
+    else say($('warn').hidden ? $('sources').textContent : $('warn').textContent);
+  }
+
   /* ---------- results ---------- */
   function render(){
     var c = build(); renderStep1();
@@ -700,9 +732,9 @@ tr.best td{background:color-mix(in srgb,var(--good) 12%,transparent)}
         '<span class="host">'+s.host+'</span><span class="pill">'+REGION_LABEL[s.region]+'</span></div>'+
         '<p class="src-note">'+s.note+(direct ? '' : ' '+s.homeNote)+'</p></div><div class="src-actions">';
       if(direct){
-        html+='<a class="btn small" href="'+direct+'" target="_blank" rel="sponsored noopener noreferrer">חיפוש באתר</a>';
+        html+='<a class="btn small" href="'+direct+'" target="_blank" rel="sponsored noopener noreferrer">חיפוש באתר<span class="sr"> '+s.name+' (נפתח בלשונית חדשה)</span></a>';
       } else {
-        html+='<a class="btn small ghost" href="'+s.home+'" target="_blank" rel="noopener noreferrer">פתח את האתר</a>';
+        html+='<a class="btn small ghost" href="'+s.home+'" target="_blank" rel="noopener noreferrer">פתח את האתר<span class="sr"> '+s.name+' (נפתח בלשונית חדשה)</span></a>';
       }
       html+='</div></li>';
     });
@@ -740,14 +772,15 @@ tr.best td{background:color-mix(in srgb,var(--good) 12%,transparent)}
   function attr(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}
   function opt(v,cur){return '<option value="'+v+'"'+(v===cur?' selected':'')+'>'+v+'</option>'}
   function rowHtml(o,i){
+    var n=', הצעה '+(i+1);
     return '<tr data-i="'+i+'">'+
-      '<td><input type="text" class="o-site" value="'+attr(o.site)+'" aria-label="אתר" placeholder="שם האתר"></td>'+
-      '<td><input type="number" class="o-price num" inputmode="decimal" min="0" step="any" value="'+attr(o.price)+'" aria-label="מחיר"></td>'+
-      '<td><select class="o-cur" aria-label="מטבע">'+['USD','EUR','GBP','ILS'].map(function(v){return opt(v,o.cur)}).join('')+'</select></td>'+
-      '<td><input type="number" class="o-ship num" inputmode="decimal" min="0" step="any" value="'+attr(o.ship)+'" aria-label="משלוח"></td>'+
-      '<td><select class="o-cond" aria-label="מצב">'+['חדש','משומש'].map(function(v){return opt(v,o.cond)}).join('')+'</select></td>'+
+      '<td><input type="text" class="o-site" value="'+attr(o.site)+'" aria-label="אתר'+n+'" placeholder="שם האתר"></td>'+
+      '<td><input type="number" class="o-price num" inputmode="decimal" min="0" step="any" value="'+attr(o.price)+'" aria-label="מחיר'+n+'"></td>'+
+      '<td><select class="o-cur" aria-label="מטבע'+n+'">'+['USD','EUR','GBP','ILS'].map(function(v){return opt(v,o.cur)}).join('')+'</select></td>'+
+      '<td><input type="number" class="o-ship num" inputmode="decimal" min="0" step="any" value="'+attr(o.ship)+'" aria-label="משלוח'+n+'"></td>'+
+      '<td><select class="o-cond" aria-label="מצב'+n+'">'+['חדש','משומש'].map(function(v){return opt(v,o.cond)}).join('')+'</select></td>'+
       '<td class="landed"></td>'+
-      '<td><button type="button" class="x" aria-label="הסר הצעה">×</button></td></tr>';
+      '<td><button type="button" class="x" aria-label="הסר הצעה '+(i+1)+'">×</button></td></tr>';
   }
   function rate(cur){
     if(cur==='USD') return +settings.usd||0;
@@ -798,8 +831,12 @@ tr.best td{background:color-mix(in srgb,var(--good) 12%,transparent)}
   $('offers').addEventListener('click',function(e){
     if(!e.target.classList.contains('x')) return;
     var tr=e.target.closest('tr');
-    offers.splice(+tr.dataset.i,1);
-    renderOffers(); persist();
+    var i=+tr.dataset.i;
+    offers.splice(i,1);
+    renderOffers(); persist(); say('ההצעה הוסרה');
+    /* The pressed button is gone, so keep keyboard focus nearby. */
+    var xs=$('offers').querySelectorAll('.x');
+    (xs[Math.min(i,xs.length-1)] || $('add')).focus();
   });
   $('add').addEventListener('click',function(){
     offers.push({site:'',price:'',cur:'USD',ship:'',cond:'חדש'});
@@ -808,7 +845,7 @@ tr.best td{background:color-mix(in srgb,var(--good) 12%,transparent)}
     if(inputs.length) inputs[inputs.length-1].focus();
   });
   $('clear').addEventListener('click',function(){
-    offers=[]; renderOffers(); persist();
+    offers=[]; renderOffers(); persist(); say('כל ההצעות נמחקו');
   });
 
   /* ---------- settings ---------- */
@@ -861,7 +898,7 @@ tr.best td{background:color-mix(in srgb,var(--good) 12%,transparent)}
 
   /* ---------- wiring ---------- */
   $('f').addEventListener('submit',function(e){
-    e.preventDefault(); render(); remember(); persist();
+    e.preventDefault(); render(); remember(); persist(); sayResults();
   });
   ['m-pn','m-desc'].forEach(function(id){
     $(id).addEventListener('change',function(){ syncMode(); render(); persist(); });
@@ -875,11 +912,11 @@ tr.best td{background:color-mix(in srgb,var(--good) 12%,transparent)}
     $('regions').querySelectorAll('.chip').forEach(function(x){
       x.setAttribute('aria-pressed', x===b ? 'true' : 'false');
     });
-    render();
+    render(); sayResults();
   });
   $('copy').addEventListener('click',function(){
     var btn=$('copy'), txt=$('qtext').textContent;
-    function flash(m){ btn.textContent=m; setTimeout(function(){btn.textContent='העתק'},1600); }
+    function flash(m){ say(m); btn.textContent=m; setTimeout(function(){btn.textContent='העתק'},1600); }
     function fallback(){
       try{
         var r=document.createRange(); r.selectNodeContents($('qtext'));
@@ -900,7 +937,7 @@ tr.best td{background:color-mix(in srgb,var(--good) 12%,transparent)}
     return 'https://data.gov.il/api/3/action/datastore_search?resource_id='+RES_ID+
       '&filters='+encodeURIComponent(JSON.stringify({mispar_rechev:Number(num)}))+'&limit=1';
   }
-  function status(msg,cls){ var el=$('plate-status'); el.textContent=msg; el.className=cls||''; }
+  function status(msg,cls){ var el=$('plate-status'); el.textContent=msg; el.className=cls||''; $('plate').setAttribute('aria-invalid', cls==='err' ? 'true' : 'false'); }
   function plain(s){ return String(s||'').replace(/[.'"׳״\-]/g,' ').replace(/\s+/g,' ').trim(); }
   var MAKE_ALIAS = {'בי אם וו':'ב.מ.וו','ב מ וו':'ב.מ.וו','במוו':'ב.מ.וו'};
   /* Whole-word match: "רנו טורקיה" must not match "קיה" inside "טורקיה". The registry
@@ -929,15 +966,15 @@ tr.best td{background:color-mix(in srgb,var(--good) 12%,transparent)}
       ['טסט אחרון', dt(r.mivchan_acharon_dt)],['תוקף רישיון', dt(r.tokef_dt)]
     ];
     var box=$('vcard'); box.innerHTML='';
-    rows.forEach(function(x){
+    rows.forEach(function(x,i){
       if(x[1]===undefined || x[1]===null || String(x[1]).trim()==='') return;
       var d=document.createElement('div'), t=document.createElement('dt'), v=document.createElement('dd');
       t.textContent=x[0]; v.textContent=String(x[1]).trim(); if(x[2]) v.className='m';
       if(x[3]){
-        var b=document.createElement('button'); b.type='button'; b.textContent='העתק';
+        var b=document.createElement('button'); b.type='button'; b.textContent='העתק'; b.setAttribute('aria-describedby','vc-'+i); t.id='vc-'+i;
         b.addEventListener('click',function(){
           if(navigator.clipboard&&navigator.clipboard.writeText){
-            navigator.clipboard.writeText(String(x[1]).trim()).then(function(){b.textContent='הועתק'; setTimeout(function(){b.textContent='העתק'},1400)},function(){});
+            navigator.clipboard.writeText(String(x[1]).trim()).then(function(){say('הועתק'); b.textContent='הועתק'; setTimeout(function(){b.textContent='העתק'},1400)},function(){});
           }
         });
         v.appendChild(b);
@@ -964,7 +1001,7 @@ tr.best td{background:color-mix(in srgb,var(--good) 12%,transparent)}
   }
   function lookup(){
     var num = $('plate').value.replace(/\D/g,'');
-    if(num.length<5 || num.length>8){ status('הזינו מספר רכב של 5 עד 8 ספרות.','err'); return; }
+    if(num.length<5 || num.length>8){ status('הזינו מספר רכב של 5 עד 8 ספרות.','err'); $('plate').focus(); return; }
     var url = apiUrl(num);
     var link=$('api-link'); link.href=url; link.hidden=false; link.textContent='פתח את המאגר למספר '+num;
     status('מחפש…');
