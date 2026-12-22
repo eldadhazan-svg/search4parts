@@ -1,6 +1,6 @@
 /* Offline shell: same-origin files only. Bump VERSION when you update the app. */
-var VERSION = 'halafim-v8';
-var SHELL = ['./', 'index.html', 'privacy.html', 'accessibility.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
+var VERSION = 'halafim-v9';
+var SHELL = ['./', 'index.html', 'privacy.html', 'accessibility.html', 'a11y.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', function(e){
   e.waitUntil(caches.open(VERSION).then(function(c){ return c.addAll(SHELL); }).then(function(){ return self.skipWaiting(); }));
 });
